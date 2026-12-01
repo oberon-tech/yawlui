@@ -16,6 +16,9 @@ import java.util.Properties;
  */
 public class ApplicationProperties {
 
+    public static final String YAWL_WEBAPP_HOST_VAR = "org.yawlfoundation.yawl.webapp.host";
+    public static final String YAWL_WEBAPP_PORT_VAR = "org.yawlfoundation.yawl.webapp.port";
+
     private static final Properties APP_PROPS = new Properties();
     
     private ApplicationProperties() { }
@@ -119,13 +122,19 @@ public class ApplicationProperties {
 
 
     private static String getBaseHost() {
-        String host = get("base.host");
+        String host = System.getProperty(YAWL_WEBAPP_HOST_VAR);
+        if (host == null || host.isEmpty()) {
+            host = get("base.host");
+        }
         return host.isEmpty() ? "localhost" : host;
     }
 
 
     private static String getBasePort() {
-        String port = get("base.port");
+        String port = System.getProperty(YAWL_WEBAPP_PORT_VAR);
+        if (port == null || port.isEmpty()) {
+            port = get("base.port");
+        }
         return port.isEmpty() ? "8080" : port;
     }
 
